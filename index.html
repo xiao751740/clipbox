@@ -89,15 +89,18 @@
     -webkit-backdrop-filter:blur(24px) saturate(170%);
     padding:12px;flex:none;
   }
+  .panel{cursor:pointer}
+  header,.list-head,footer,.list-scroll{cursor:pointer}
   .composer textarea{
-    width:100%;height:56px;min-height:0;resize:none;display:block;
+    width:100%;height:52px;min-height:0;resize:none;display:block;margin-top:10px;cursor:text;
     border:1px solid var(--hairline);border-radius:14px;
     background:var(--field);color:var(--ink);
     font:inherit;font-size:16px;line-height:1.45;
     padding:10px 13px;
   }
   .composer textarea::placeholder{color:var(--ink-3)}
-  .actions{display:flex;gap:8px;margin-top:10px}
+  .actions{display:flex;gap:8px;margin-top:8px}
+  .actions .btn{min-height:40px;padding:8px 12px;font-size:14.5px}
   .btn{
     flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:7px;
     min-height:44px;padding:10px 12px;border-radius:14px;white-space:nowrap;
@@ -108,8 +111,17 @@
   .btn-primary:hover{background:var(--blue-dark)}
   .btn-glass{background:var(--glass-strong);border:1px solid var(--glass-border);color:var(--ink)}
   .btn svg{width:19px;height:19px;flex:none}
-  .actions .btn-primary{flex:1.35 1 0}
-  .divider{height:1px;background:var(--hairline);margin:11px 2px}
+  .btn-hero{
+    width:100%;min-height:62px;padding:11px 18px;border-radius:17px;gap:13px;
+    font-size:17.5px;font-weight:800;letter-spacing:.01em;
+    box-shadow:0 14px 30px rgba(0,122,255,.38), inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .btn-hero svg{width:26px;height:26px}
+  .btn-hero:active{transform:scale(.985)}
+  .btn-hero[disabled]{opacity:.65;cursor:default}
+  .hero-text{display:flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1.25;text-align:left}
+  .hero-sub{font-size:12.5px;font-weight:500;opacity:.88;letter-spacing:0}
+  .divider{height:1px;background:var(--hairline);margin:10px 2px}
   .setting{display:flex;align-items:center;gap:14px}
   .setting-text{flex:1;min-width:0}
   .setting-text strong{display:inline;font-size:14.5px;font-weight:700}
@@ -282,7 +294,9 @@
   .btn-danger{background:var(--danger);color:#fff;box-shadow:0 10px 24px rgba(255,59,48,.30)}
 
   @media (max-height:620px){
-    .composer textarea{height:44px}
+    .btn-hero{min-height:52px;padding:8px 16px;font-size:16.5px}
+    .hero-sub{font-size:11.5px}
+    .composer textarea{height:42px}
     .setting-text span{display:none}
     .empty .glyph{display:none}
   }
@@ -293,9 +307,9 @@
 </head>
 <body>
 <main class="wrap">
-  <header>
+  <header title="点一下保存刚复制的内容">
     <h1>把刚复制的，收进盒子里</h1>
-    <p class="sub">点一下卡片就能复制回去，数据只存在这台设备的浏览器里</p>
+    <p class="sub">复制后点大按钮保存，点卡片复制回去</p>
     <button type="button" class="download-btn" id="downloadBtn" aria-label="下载单文件 HTML 版" title="下载单文件 HTML 版">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>
       下载 HTML
@@ -303,12 +317,15 @@
   </header>
 
   <section class="panel composer" aria-label="保存新内容">
+    <button type="button" class="btn btn-primary btn-hero" id="readBtn" aria-label="保存刚复制的内容">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg>
+      <span class="hero-text">
+        <span>保存刚复制的内容</span>
+        <span class="hero-sub">点这里或页面空白处，Safari 会让你确认粘贴</span>
+      </span>
+    </button>
     <textarea id="manualInput" placeholder="在这里粘贴或输入要保存的文字…" aria-label="要保存的文字"></textarea>
     <div class="actions">
-      <button type="button" class="btn btn-primary" id="readBtn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg>
-        读取剪贴板并保存
-      </button>
       <button type="button" class="btn btn-glass" id="saveInputBtn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
         保存输入内容
@@ -318,7 +335,7 @@
     <div class="setting">
       <div class="setting-text">
         <strong>打开时自动保存</strong>
-        <span>切回页面时自动存刚复制的</span>
+        <span>Safari 需点一下按钮确认粘贴，自动读取可能被拦</span>
       </div>
       <label class="switch" aria-label="打开时自动保存">
         <input type="checkbox" id="autoToggle" checked />
@@ -349,7 +366,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
     </div>
     <h3 id="emptyTitle">盒子还是空的</h3>
-    <p id="emptyText">复制一段文字，回来点「读取剪贴板并保存」，或者直接在上面粘贴，它就会收进盒子里。</p>
+    <p id="emptyText">复制一段文字，回来点上面大按钮「保存刚复制的内容」，或者直接粘贴到输入框，它就会收进盒子里。</p>
   </div>
   </div>
 
@@ -418,6 +435,7 @@
   var copiedId = null;
   var autoBlocked = false;      // 本会话内自动读取被拒绝后不再自动尝试
   var autoInFlight = false;
+  var manualInFlight = false;   // 点按钮 / 点空白处触发的读取，防止重复弹粘贴确认
   var lastAutoText = null;      // 避免切回页面时对同一份剪贴板反复提示
   var toastTimer = null;
   var sheetAction = null;
@@ -590,7 +608,7 @@
       emptyEl.hidden = false;
       if(items.length === 0){
         emptyTitle.textContent = "盒子还是空的";
-        emptyText.textContent = "复制一段文字，回来点「读取剪贴板并保存」，或者直接在上面粘贴，它就会收进盒子里。";
+        emptyText.textContent = "复制一段文字，回来点上面大按钮「保存刚复制的内容」，或者直接粘贴到输入框，它就会收进盒子里。";
       }else if(query.trim()){
         emptyTitle.textContent = "没找到匹配的文字";
         emptyText.textContent = "换个关键词试试，或者清除搜索看看全部条目。";
@@ -718,17 +736,51 @@
     return navigator.clipboard.readText();
   }
 
-  readBtn.addEventListener("click", function(){
-    readClipboard().then(function(text){
+  /* 点大按钮或点页面空白处保存：必须在用户手势里同步调用 readText，
+     Safari 才会弹出系统「粘贴」确认并放行读取 */
+  function readAndSave(focusInputOnFail){
+    if(manualInFlight || overlay.classList.contains("open")) return;
+    manualInFlight = true;
+    var promise;
+    try{ promise = readClipboard(); }
+    catch(e){ promise = Promise.reject(e); }
+    readBtn.disabled = true;
+    var done = function(){
+      manualInFlight = false;
+      readBtn.disabled = false;
+    };
+    promise.then(function(text){
+      done();
       if(!text || !text.trim()){
         showToast("剪贴板里没有文字");
         return;
       }
       saveAndNotify(text, { created:"已保存到剪贴盒", existing:"这条已经在盒子里，已移到最前" });
     }, function(){
-      showToast("浏览器没让读剪贴板，长按上面的输入框粘贴一下也能存");
-      manualInput.focus();
+      done();
+      showToast("浏览器没让读剪贴板，长按输入框粘贴一下也能存");
+      if(focusInputOnFail) manualInput.focus();
     });
+  }
+
+  readBtn.addEventListener("click", function(){ readAndSave(true); });
+
+  /* 点页面空白处（标题区、面板背景、列表空白、页脚等）也保存一次；
+     点卡片、搜索框、分类胶囊、开关、按钮、编辑删除等控件时不触发 */
+  document.addEventListener("click", function(e){
+    var target = e.target;
+    if(!target || !target.closest) return;
+    if(overlay.classList.contains("open")) return;
+    if(!target.closest(".wrap")) return;
+    if(target.closest("button,input,textarea,select,a,label,.card,.search,.pill,.overlay")) return;
+    var selection = window.getSelection ? window.getSelection() : null;
+    if(selection && !selection.isCollapsed && String(selection).trim()) return;
+    var active = document.activeElement;
+    if(active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA")){
+      active.blur(); // 这一下是收起键盘，不顺带弹粘贴确认
+      return;
+    }
+    readAndSave(false);
   });
 
   saveInputBtn.addEventListener("click", function(){
@@ -913,6 +965,8 @@
     if(cloneEmpty) cloneEmpty.removeAttribute("hidden");
     var cloneClear = clone.querySelector("#clearBtn");
     if(cloneClear) cloneClear.setAttribute("hidden","");
+    var cloneRead = clone.querySelector("#readBtn");
+    if(cloneRead) cloneRead.removeAttribute("disabled");
     var cloneTotal = clone.querySelector("#listTotal");
     if(cloneTotal) cloneTotal.textContent = "";
     var cloneTitle = clone.querySelector("#listTitle");
